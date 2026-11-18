@@ -15,10 +15,6 @@ async function buscarPorCadastro(cadastro) {
     try {
         const [resposta] = await pool.execute('SELECT id, nome, senha_hash, senha_salt FROM admins WHERE cadastro = ?', [cadastro])
 
-        if(resposta.length === 0){
-            return
-        }
-
         return resposta[0]
 
     } catch (e) {

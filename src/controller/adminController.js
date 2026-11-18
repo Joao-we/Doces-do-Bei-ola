@@ -1,6 +1,8 @@
 // Importa a conexão com o DB
 const pool = require('../config/db')
 
+const adminModel = require('../models/adminModel')
+
 // Importa a função que faz o hash para as senhas
 const hash = require('../utils/seguranca')
 
@@ -146,7 +148,7 @@ async function atualizarAdmin(req,res) {
         // armazena a senha com o hash e salt
         const resultado = await hash(senhaLimpa)
 
-        // Separa as hash do salt para armazenar no banco
+        // Separa o hash do salt para armazenar no banco
         const senhaHash = resultado.hash
         const senhaSalt = resultado.salt
         
@@ -170,12 +172,16 @@ async function atualizarAdmin(req,res) {
 }
 
 
+// FUNÇÃO ONDE REMOVE OS ADMINS
 async function deletarAdmin(req,res) {
     try {
+        // recebe o id da url
         const id = req.params.id
 
+        // executa o delete no banco
         const [deletar] = await pool.execute('DELETE FROM admins WHERE id = ?', [id])
 
+        // verifica se foi removido
         if(deletar.affectedRows == 0){
             return res.status(404).json({erro: 'Admins não encontrado'})
         }
@@ -191,9 +197,36 @@ async function deletarAdmin(req,res) {
     }
 }
 
+
+
+// FUNÇÃO DE LOGIN
+async function loginAdmin(params) {
+    try {
+        const cadastro = (req.body.cadastro || '')
+        const senha = (req.body.senha || '')
+
+        if(typeof cadastro !== 'string' || typeof senha !== 'string'){
+            return res.status(400).json({erro: 'Todos os dados devem seer strings'})
+        }
+
+        if (!cadastro || !senha){
+            return res.status(400).json({erro: 'Todos os campos deve ser prenchidos'})
+        }
+
+        const cadastroLimpo = cadastro.trim()
+        const senhaLimpa = senha.trim()
+        
+
+    } catch (e) {
+        
+    }
+}
+
+
 module.exports = {
     buscarAdmin,
     cadastrarAdmin,
     atualizarAdmin,
-    deletarAdmin
+    deletarAdmin,
+    loginAdmin
 }
