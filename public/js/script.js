@@ -5,6 +5,7 @@ const inputSuges = document.getElementById('suges')
 const mensagem = document.getElementById('situacaoPedidos')
 const listarPedidos = document.getElementById('listarPedidos')
 const btnEnviar = document.getElementById('enviarPedidos')
+const pedido = document.getElementById('pedido')
 const url = 'http://localhost:3000/pedidos'
 
 let idEditando = null
@@ -12,7 +13,7 @@ let idEditando = null
 document.addEventListener('DOMContentLoaded', mostrarPedidos)
 
 
-formulario.addEventListener('submit', async(evento) => {
+formulario.addEventListener('submit', async (evento) => {
 
     evento.preventDefault()
 
@@ -25,7 +26,7 @@ formulario.addEventListener('submit', async(evento) => {
         return
     }
 
-    if (idEditando !== null){
+    if (idEditando !== null) {
         atualizarPedido(idEditando)
         return
     }
@@ -34,10 +35,10 @@ formulario.addEventListener('submit', async(evento) => {
     try {
         const resposta = await fetch(url, {
             method: 'POST',
-            headers:{
+            headers: {
                 'Content-Type': 'application/json'
             },
-            body: JSON.stringify({nome, email, suges})
+            body: JSON.stringify({ nome, email, suges })
         })
 
         const dados = await resposta.json()
@@ -65,56 +66,76 @@ async function mostrarPedidos() {
             throw new Error(`Reposta: ${resposta.status}`)
         }
 
+
         const resultado = await resposta.json()
-        listarPedidos.innerHTML = ''
+        console.log(resultado.length)
 
-        resultado.forEach(item => {
-            const lista = document.createElement('li')
+        if (resultado.length === 0){
+            pedido.classList.remove('pedidos')
+            pedido.classList.add('semPedido')
+            const semPedido = document.createElement('span')
+            semPedido.innerHTML = ''
+            semPedido.innerHTML = 'Não á pedidos cadastrados'
 
-            const btnEditar = document.createElement('button')
-
-            const btnExcluir = document.createElement('button')
-
-            btnEditar.innerHTML = 'Editar'
-            btnExcluir.innerHTML = 'Excluir'
-
-            btnEditar.classList.add('editar')
-            btnExcluir.classList.add('excluir')
-
-            lista.innerHTML = `Nome: ${item.nome} - Email: ${item.email} - Sugestão: ${item.suges}`
-
-            btnEditar.addEventListener('click', () =>{
-                inputNome.value = item.nome
-                inputEmail.value = item.email
-                inputSuges.value = item.suges
-
-                idEditando = item.id
-                btnEnviar.innerHTML = 'Atualizar'
-            })
-
-            btnExcluir.dataset.id = item.id
-
-
-
-            btnExcluir.addEventListener('click', (evento) => {
-                const id = evento.target.dataset.id
-                const confirmar = confirm('Deseja remover esse pedido')
-                if (confirmar) {
-                    deletarPedido(id)
-                } 
-            })
+            pedido.appendChild(semPedido)
+        }
+        if (resultado.length > 0) {
+            pedido.classList.remove('semPedidos')
+            pedido.classList.add('pedidos')
+            console.log(resposta.length)
             
-            listarPedidos.appendChild(lista)
 
-            lista.appendChild(btnEditar)
-            lista.appendChild(btnExcluir)
+            listarPedidos.innerHTML = ''
 
-        })
+            resultado.forEach(item => {
+                const lista = document.createElement('li')
 
-        idEditando = null
+                const btnEditar = document.createElement('button')
 
-        btnEnviar.innerHTML = 'Enviar'
-        formulario.reset()
+                const btnExcluir = document.createElement('button')
+
+                btnEditar.innerHTML = 'Editar'
+                btnExcluir.innerHTML = 'Excluir'
+
+                btnEditar.classList.add('editar')
+                btnExcluir.classList.add('excluir')
+
+                lista.innerHTML = `Nome: ${item.nome} - Email: ${item.email} - Sugestão: ${item.suges}`
+
+                btnEditar.addEventListener('click', () => {
+                    inputNome.value = item.nome
+                    inputEmail.value = item.email
+                    inputSuges.value = item.suges
+
+                    idEditando = item.id
+                    btnEnviar.innerHTML = 'Atualizar'
+                })
+
+                btnExcluir.dataset.id = item.id
+
+
+
+                btnExcluir.addEventListener('click', (evento) => {
+                    const id = evento.target.dataset.id
+                    const confirmar = confirm('Deseja remover esse pedido')
+                    if (confirmar) {
+                        deletarPedido(id)
+                    }
+                })
+
+                listarPedidos.appendChild(lista)
+
+                lista.appendChild(btnEditar)
+                lista.appendChild(btnExcluir)
+
+            })
+
+            idEditando = null
+
+            btnEnviar.innerHTML = 'Enviar'
+            formulario.reset()
+        } 
+
     } catch (e) {
         exibirMensagem('Erro de conexão ao backend')
     }
@@ -125,7 +146,7 @@ async function atualizarPedido(id) {
     const email = inputEmail.value.trim()
     const suges = inputSuges.value.trim()
 
-    if(!nome || !email || !suges){
+    if (!nome || !email || !suges) {
         exibirMensagem('Preencha todos os campos', 'erro')
         return
     }
@@ -134,15 +155,15 @@ async function atualizarPedido(id) {
         const resposta = await fetch(`/pedidos/${id}`, {
             method: 'PUT',
             headers: {
-                 "Content-Type": "application/json",
+                "Content-Type": "application/json",
             },
-            body: JSON.stringify({nome, email, suges })
+            body: JSON.stringify({ nome, email, suges })
         })
-        if (resposta.ok){
+        if (resposta.ok) {
             exibirMensagem('Sugestão alterada com sucesso', 'sucesso')
         }
 
-        if (!resposta.ok){
+        if (!resposta.ok) {
             exibirMensagem('Erro ao inserir pedidos', 'erro')
         }
 
@@ -173,7 +194,7 @@ async function deletarPedido(id) {
     }
 }
 
-function exibirMensagem(texto, tipo) {  
+function exibirMensagem(texto, tipo) {
     mensagem.innerHTML = texto
     mensagem.dataset.tipo = tipo
     setTimeout(() => {

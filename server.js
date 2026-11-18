@@ -1,6 +1,6 @@
-const server = require('./projeto/src/app')
+const server = require('./src/app')
 const port = 3000
 
 server.listen(port, () =>{
-    console.log(`Bagui ta rodando http://localhost:${port}`)
+    console.log(`O server ta rodando em http://localhost:${port}`)
 })
