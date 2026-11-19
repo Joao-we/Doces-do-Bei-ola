@@ -8,7 +8,7 @@ async function buscarPedidos(req,res) {
     } catch (e) {
         console.error('Erro de conexão com o banco', e)
 
-        res.json({erro: 'Erro ao conectar com o banco'}).status(500)
+        res.status(500).json({erro: 'Erro ao conectar com o banco'})
     }
 }
 

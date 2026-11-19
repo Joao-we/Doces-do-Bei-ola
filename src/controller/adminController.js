@@ -3,9 +3,11 @@ const pool = require('../config/db')
 
 const adminModel = require('../models/adminModel')
 
-// Importa a função que faz o hash para as senhas
-const hash = require('../utils/seguranca')
+const seguranca = require('../utils/seguranca')
 
+// Importa a função que faz o hash para as senhas
+
+// FAZ A PESQUISA DOS ADMS NO BANCO
 async function buscarAdmin(req, res) {
     try {
         const [busca] = await pool.execute('SELECT nome, cadastro FROM admins')
@@ -95,7 +97,7 @@ async function cadastrarAdmin(req,res) {
 
 
         // armazena a senha com o hash
-        const resultado = await hash(senhaLimpa)
+        const resultado = await seguranca.gerarHash(senhaLimpa)
 
         // Separa o hash do salt
         const senhaHash = resultado.hash
@@ -200,25 +202,52 @@ async function deletarAdmin(req,res) {
 
 
 // FUNÇÃO DE LOGIN
-async function loginAdmin(params) {
+async function loginAdmin(req, res) {
     try {
         const cadastro = (req.body.cadastro || '')
         const senha = (req.body.senha || '')
 
+        // Verifica se os dados retornados sao strings
         if(typeof cadastro !== 'string' || typeof senha !== 'string'){
             return res.status(400).json({erro: 'Todos os dados devem seer strings'})
         }
 
-        if (!cadastro || !senha){
-            return res.status(400).json({erro: 'Todos os campos deve ser prenchidos'})
-        }
-
+        // limpa todos os espaços desnecessarios
         const cadastroLimpo = cadastro.trim()
         const senhaLimpa = senha.trim()
         
+        // Verifica se nenhum campo e nulo
+        if (!cadastroLimpo || !senhaLimpa){
+            return res.status(400).json({erro: 'Todos os campos deve ser prenchidos'})
+        }
+
+        // Faz a busca do admin no banco
+        const buscaAdmin = await adminModel.buscarPorCadastro(cadastroLimpo)
+
+        if(!buscaAdmin){
+            return res.status(404).json({erro: 'Usuarios não encontrado'})
+        }
+        // Quebra o objeto retornado da 'buscaAdmin'
+        const senhaHash = buscaAdmin.senha_hash
+        const senhaSalt = buscaAdmin.senha_salt
+        const nome = buscaAdmin.nome
+
+        // Verifica se as senhas são iguais
+        const verificaSenha = await seguranca.verificarSenha(senhaLimpa, senhaHash, senhaSalt)
+
+        // Verifica o retorno do 'verificaSenha'
+        if (!verificaSenha){
+            return res.status(400).json({erro: 'Senha incorreta'})
+        }
+
+        return res.json({sucesso: 'Login feito com sucesso'})
 
     } catch (e) {
-        
+                
+        console.error('Erro ao conectar com o banco', e)
+
+        return res.status(500).json({erro: 'Erro ao conectar com o banco'})
+
     }
 }
 
