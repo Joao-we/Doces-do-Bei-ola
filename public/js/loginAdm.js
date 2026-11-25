@@ -1,0 +1,57 @@
+const form = document.getElementById('formAdm')
+const inputCadastro = document.getElementById('cadastro')
+const inputSenha = document.getElementById('senha')
+const mensagem = document.getElementById('exibirMensagem')
+const urlAdmin = 'http://localhost:3000/admin/login'
+
+form.addEventListener('submit', async (evento) => {
+
+    evento.preventDefault()
+
+    const cadastro = inputCadastro.value.trim()
+    const senha = inputSenha.value.trim()
+
+    if(!cadastro || !senha){
+        exibirMensagem('Todos os campos devem ser preenchidos', 'erro')
+        return
+    }
+
+    if(cadastro.length !== 5){
+        exibirMensagem('Cadastro deve ter 5 digitos')
+        return
+    }
+
+    if(senha.length < 8 || senha.length > 12){
+        exibirMensagem('Senha deve ter entre 8 e 12 caracteres')
+        return
+    }
+
+    try {
+        const resposta = await fetch(urlAdmin,{
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({cadastro, senha})
+        })
+
+        if(!resposta.ok){
+            exibirMensagem(resposta.mensagem || 'Erro ao fazer login', 'erro')
+            return
+        }
+        const dados = await resposta.json()
+        
+        
+    } catch (e) {
+        exibirMensagem('Erro ao fazer Login', 'erro')
+    }
+})
+
+function exibirMensagem(texto, tipo) {
+    mensagem.innerHTML = texto
+    mensagem.dataset.tipo = tipo
+    setTimeout(() => {
+        mensagem.innerHTML = ''
+        mensagem.removeAttribute('data-tipo')
+    }, 4000);
+}

@@ -10,8 +10,12 @@
 
 <body>
     <header>
-        <img src="assets/logo_pudim.png" id="logo" >
-        <img src="assets/admin.webp" alt="" id="admin">
+        <section class="logo">
+            <img src="assets/logo_pudim.png" width="100px">
+        </section>
+        <section class="admin">
+            <a href="/login"><img src="assets/admin.png" width="100"></a>
+        </section>
     </header>
     <main>
         <section class="prinForm">
@@ -20,15 +24,15 @@
             </section>
             <form id="formulario">
                 <section class="titulo">
-                    <h2>Doces do Beiçola</h2>
+                    <h2 id="titulo">Doces do Beiçola</h2>
                 </section>
-                <label for="nome">Nome</label>
+                <label for="nome" id="texto">Nome</label>
                 <input type="text" class="campo" id="nome" placeholder="Digite seu nome" required>
 
-                <label for="email">Email</label>
+                <label for="email" id="texto">Email</label>
                 <input type="text" class="campo" id="email" placeholder="pedido@gmail.com" required>
 
-                <label for="suges">Sugestão</label>
+                <label for="suges" id="texto">Sugestão</label>
                 <textarea class="campo" id="suges" placeholder="Quero bolo de chocolate" required></textarea>
                 <section class="heroBtn">
                     <button type="submit" id="enviarPedidos">Enviar</button>
@@ -38,9 +42,9 @@
                 <img src="assets/logo_pudim.png" id="primeira_foto">
             </section>
         </section>
-            <section class="mensagem">
-                <p id="situacaoPedidos"></p>
-            </section>
+        <section class="mensagem">
+            <p id="situacaoPedidos"></p>
+        </section>
     </main>
     <footer>
 

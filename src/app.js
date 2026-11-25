@@ -13,6 +13,10 @@ app.get('/', (req, res) => {
     res.sendFile(path.join(__dirname,'..','public', 'pages', 'index.html'))
 })
 
+app.get('/login', (req, res) => {
+    res.sendFile(path.join(__dirname, '..', 'public', 'pages', 'loginAdm.html'))
+})
+
 app.use('/pedidos', pedidosRoutes)
 
 app.use('/admin', adminRoutes)

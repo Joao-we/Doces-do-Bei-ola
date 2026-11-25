@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/loginAdm.css">
+    <title>Admin-Doce-do-beicola</title>
+</head>
+
+<body>
+    <main>
+        <section class="logo">
+            <a href="/"><img src="assets/logo_pudim.png" alt="pudim" width="170"></a>
+        </section>
+
+        <form id="formAdm">
+            <h2>Login Admin</h2>
+
+            <label for="cadastro">Cadastro</label>
+            <input type="text" id="cadastro" placeholder="XXXXX" required class="campo">
+
+            <label for="senha">Senha</label>
+            <input type="password" id="senha" placeholder="********" required class="campo">
+
+            <section class="btn">
+                <button type="submit" id="enviarLogin">Login</button>
+            </section>
+        </form>
+
+        <section class="msg">
+            <p id="exibirMensagem"></p>
+        </section>
+    </main>
+
+    <script src="js/loginAdm.js"></script>
+</body>
+
+</html>
