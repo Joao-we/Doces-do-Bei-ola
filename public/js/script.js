@@ -3,9 +3,7 @@ const inputNome = document.getElementById('nome')
 const inputEmail = document.getElementById('email')
 const inputSuges = document.getElementById('suges')
 const mensagem = document.getElementById('situacaoPedidos')
-const listarPedidos = document.getElementById('listarPedidos')
 const btnEnviar = document.getElementById('enviarPedidos')
-const pedido = document.getElementById('pedido')
 const url = 'http://localhost:3000/pedidos'
 
 

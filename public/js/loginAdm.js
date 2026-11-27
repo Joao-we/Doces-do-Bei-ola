@@ -39,9 +39,18 @@ form.addEventListener('submit', async (evento) => {
             exibirMensagem(resposta.mensagem || 'Erro ao fazer login', 'erro')
             return
         }
-        const dados = await resposta.json()
+        const resultado = await resposta.json()
         
-        
+        if(resultado.erro){
+            exibirMensagem(resultado.erro)
+            return
+        }
+
+        exibirMensagem(resultado.sucesso)
+        setTimeout(() =>{
+            window.location.href = '/painelAdmin'
+        }, 2000)
+
     } catch (e) {
         exibirMensagem('Erro ao fazer Login', 'erro')
     }
