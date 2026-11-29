@@ -1,0 +1,179 @@
+@import url('https://fonts.googleapis.com/css2?family=Lobster&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Loboster', cursive;
+}
+
+body {
+    background-color: #e8b666;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    min-height: 100vh;
+}
+
+main {
+    display: grid;
+    grid-template-rows: auto auto auto;
+    grid-template-columns: 25% 50% 25%;
+    align-content: start;
+}
+
+.logo {
+    grid-column: 2;
+    grid-row: 1;
+    margin-top: 20px;
+    justify-self: center;
+    border-radius: 100px;
+}
+
+form {
+    margin: 5% 10% 0 10%;
+    grid-column: 2;
+    grid-row: 2;
+    padding: 20px;
+    display: grid;
+    background-color: #fcef9c;
+    border-radius: 5px;
+}
+
+#formCadastroAdmin h2 {
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+#formCadastroAdmin label {
+    font-size: 22px;
+}
+
+.campo {
+    margin-bottom: 5px;
+    padding: 4px;
+    font-size: 20px;
+    display: flex;
+    border: none;
+    text-align: center;
+    align-items: center;
+    border-radius: 7px;
+    resize: none;
+    height: 40px;
+    margin-top: 5px;
+}
+
+.campo:focus {
+    border: solid 2px black;
+    outline: none;
+}
+
+.btn {
+    display: flex;
+    justify-content: center;
+}
+
+#enviarCadastro {
+    background-color: #ba2339;
+    cursor: pointer;
+    margin-top: 15px;
+    border-radius: 10px;
+    border: solid 2px #680a1d;
+    width: 120px;
+    height: 35px;
+    font-size: 17px;
+    color: white;
+}
+
+#enviarCadastro:hover {
+    background-color: #3f1719;
+}
+
+.msg {
+    grid-column: 2;
+    grid-row: 3;
+    text-align: center;
+    margin-top: 10px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+#exibirMensagem[data-tipo='erro'] {
+    color: red;
+}
+
+#exibirMensagem[data-tipo='sucesso'] {
+    color: rgb(0, 255, 0);
+}
+
+footer {
+    background-color: #3f1719;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    text-align: center;
+}
+
+@media (max-width: 746px) {
+
+    main {
+        grid-template-columns: 15% 70% 15%;
+    }
+
+    form {
+        margin: 5% 0 0 0;
+    }
+
+    #formCadastroAdmin h2 {
+        font-size: 22px;
+    }
+
+    #formCadastroAdmin label {
+        font-size: 18px;
+    }
+
+    .campo {
+        padding: 2px;
+        font-size: 16px;
+        height: 35px;
+    }
+}
+
+@media (max-width: 456px) {
+
+    main {
+        grid-template-columns: 5% 90% 5%;
+    }
+
+    form {
+        margin: 5% 0 0 0;
+        padding: 15px;
+    }
+
+    #formCadastroAdmin h2 {
+        font-size: 19px;
+    }
+
+    #formCadastroAdmin label {
+        font-size: 15px;
+    }
+
+    .campo {
+        padding: 2px;
+        font-size: 13px;
+        height: 32px;
+    }
+
+    #enviarCadastro {
+        width: 110px;
+        font-size: 15px;
+    }
+
+    .msg {
+        font-size: 16px;
+    }
+}

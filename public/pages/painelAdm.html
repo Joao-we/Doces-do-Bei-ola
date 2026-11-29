@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -12,32 +13,44 @@
     <header>
         <section class="logo">
             <a href="/">
-                <img src="../assets/logo_pudim.png" alt="Pudim" width="120">
+                <img src="assets/logo_pudim.png" alt="Pudim" width="120">
             </a>
         </section>
+
         <section class="admin">
-            <a href="cadastrarAdmin.html">
-                <img src="../assets/cadastro.png" alt="Cadastro" width="95">
+            <a href="/cadastroAdm">
+                <img src="assets/cadastro.png" alt="Cadastrar administrador" width="95">
             </a>
         </section>
     </header>
+
     <main>
         <section class="titulo">
             <h1>Painel Administrativo</h1>
-            <p>Gerenciamento de pedidos</p>
+            <p>Gerenciamento de pedidos e administradores</p>
         </section>
-        </section>
+
         <section class="pedidos">
             <h2>Pedidos</h2>
-            <ul id="listaPedidos">
-            </ul>
+            <ul id="listaPedidos"></ul>
         </section>
+
+        <section class="administradores">
+            <h2>Administradores cadastrados</h2>
+            <ul id="listaAdmins"></ul>
+        </section>
+
         <section class="msg">
             <p id="exibirMensagem"></p>
         </section>
     </main>
 
-    <script src="js/painelAdmin.js"></script>
+    <footer>
+        <p>Direitos reservados Doces do Beiçola &copy;2026</p>
+    </footer>
+
+    <script src="js/painelAdminPedidos.js"></script>
+    <script src="js/painelAdminAdmin.js"></script>
 </body>
 
 </html>

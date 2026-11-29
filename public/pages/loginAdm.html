@@ -18,10 +18,10 @@
             <h2>Login Admin</h2>
 
             <label for="cadastro">Cadastro</label>
-            <input type="text" id="cadastro" placeholder="XXXXX" required class="campo">
+            <input type="text" id="cadastro" maxlength="5" placeholder="Digite seu cadastro" required class="campo">
 
             <label for="senha">Senha</label>
-            <input type="password" id="senha" placeholder="********" required class="campo">
+            <input type="password" id="senha" minlength="8" maxlength="12" placeholder="Digite sua nova senha" required class="campo">
 
             <section class="btn">
                 <button type="submit" id="enviarLogin">Login</button>
@@ -32,6 +32,10 @@
             <p id="exibirMensagem"></p>
         </section>
     </main>
+    <footer>
+        <p>Direitos reservados Doces do Beiçola &copy;2026</p>
+    </footer>
+
 
     <script src="js/loginAdm.js"></script>
 </body>
