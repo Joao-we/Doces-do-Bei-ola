@@ -8,7 +8,9 @@ const pool = mysql.createPool({
     user: decodeURIComponent(url.username),
     password: decodeURIComponent(url.password),
     database: decodeURIComponent(url.pathname.slice(1)),
-    ssl: {},
+    ssl: {
+        servername: url.hostname
+    },
     waitForConnections: true,
     connectionLimit: 5,
     queueLimit: 0
