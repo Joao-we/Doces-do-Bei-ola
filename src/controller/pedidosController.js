@@ -35,32 +35,6 @@ async function cadastrarPedidos(req,res) {
 }
 
 
-async function atualizarPedidos(req,res) {
-    try {
-        const id = req.params.id.trim()
-        const nome = (req.body.nome || '').trim()
-        const email = (req.body.email || '').trim()
-        const suges = (req.body.suges || '').trim()
-        
-        if (!nome || !email || !suges){
-            return res.status(404).json({erro: 'Todos os campos devem ser prenchidos'})
-        }
-
-        const [resultado] = await pool.execute('UPDATE pedidos SET nome=?,email=?,suges=? WHERE id=?', [nome, email, suges, id])
-
-        if (resultado.affectedRows === 0){
-            return res.status(500).json({erro: 'Erro ao atualizar o pedido'})
-        }
-
-        return res.json({sucesso: 'Pedido atualizado com sucesso'})
-    } catch (e) {
-        console.error('Erro de conexão com o banco', e)
-
-        return res.status(500).json({erro: 'Erro ao conectar com o banco'})
-    }
-}
-
-
 async function deletarPedidos(req,res) {
     try {
         const id = req.params.id
@@ -81,6 +55,5 @@ async function deletarPedidos(req,res) {
 module.exports = {
     buscarPedidos,
     cadastrarPedidos,
-    atualizarPedidos,
     deletarPedidos
 }

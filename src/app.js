@@ -22,6 +22,15 @@ app.get('/painelAdmin', (req, res) => {
     res.sendFile(path.join(__dirname, '..', 'public', 'pages', 'painelAdm.html'))
 })
 
+app.get('/cadastroAdm', (req,res) =>{
+    res.sendFile(path.join(__dirname, '..', 'public', 'pages', 'cadastrarAdm.html'))
+})
+
+app.get('/trocarSenha', (req,res) =>{
+    res.sendFile(path.join(__dirname, '..', 'public', 'pages', 'trocarSenha.html'))
+})
+
+
 app.use('/pedidos', pedidosRoutes)
 
 app.use('/admin', adminRoutes)
