@@ -10,7 +10,7 @@ const seguranca = require('../utils/seguranca')
 // FAZ A PESQUISA DOS ADMS NO BANCO
 async function buscarAdmin(req, res) {
     try {
-        const [busca] = await pool.execute('SELECT nome, cadastro FROM admins')
+        const [busca] = await pool.execute('SELECT id, nome, cadastro FROM admins')
         
         return res.json(busca)
     } catch (e) {
@@ -58,6 +58,10 @@ async function cadastrarAdmin(req,res) {
         if (!verificarNome){
             return res.status(400).json({erro: 'Nome deve conter somente letras'})
         }
+        
+        if(nome.length > 30){
+        return res.status(400).json({erro: 'nome deve ter no maximo 30 caracteres'})
+    }
 
         // Verifica se a quantidade de digitos do nome esta regular
         if(nomeLimpo.length > 30 || nomeLimpo.length < 3){
@@ -83,7 +87,7 @@ async function cadastrarAdmin(req,res) {
         // Verifica se existe alguem com o cadastro ja feito
         const [existeCadastro] = await pool.execute('SELECT id FROM admins WHERE cadastro = ?', [cadastroLimpo])
         if(existeCadastro.length !== 0){
-            return res.status(400).json({erro: 'Ja existe usuario com esse cadastro'})
+            return res.status(409).json({erro: 'Ja existe usuario com esse cadastro'})
         }
 
 
@@ -128,8 +132,14 @@ async function atualizarAdmin(req,res) {
             return res.status(400).json({erro: 'Os dados devem ser strings'})
         }
 
+        if(!cadastro || !senha){
+            return res.status(400).json({erro: 'Preencha todos os campos'})
+            
+        }
+
         // constantes armazenando e limpando os espaços desnecessários
         const cadastroLimpo = cadastro.trim()
+
         const senhaLimpa = senha.trim()
 
         
@@ -148,7 +158,7 @@ async function atualizarAdmin(req,res) {
         }
 
         // armazena a senha com o hash e salt
-        const resultado = await hash(senhaLimpa)
+        const resultado = await seguranca.gerarHash(senhaLimpa)
 
         // Separa o hash do salt para armazenar no banco
         const senhaHash = resultado.hash

@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/trocarSenha.css">
+    <title>Trocar Senha</title>
+</head>
+<body>
+
+    <main>
+        <section class="logo">
+            <a href="/">
+                <img src="../assets/logo_pudim.png" alt="Logo">
+            </a>
+        </section>
+
+        <form id="formTrocarSenha">
+
+            <h2>Trocar Senha</h2>
+
+            <label for="cadastro">Cadastro:</label>
+            <input type="text" id="cadastro" class="campo" maxlength="5" placeholder="Digite seu cadastro" required>
+
+            <label for="senha">Nova senha:</label>
+            <input type="password" id="senha" class="campo" minlength="8" maxlength="12" placeholder="Digite sua nova senha" required>
+
+            <div class="btn">
+                <button type="submit" id="enviarSenha">Alterar senha</button>
+            </div>
+
+            <p id="exibirMensagem"></p>
+
+            <a href="/login" class="voltar">Voltar para o login</a>
+
+        </form>
+    </main>
+
+    <footer>
+        <p>Direitos reservados Doces do Beiçola &copy;2026</p>
+    </footer>
+
+    <script src="js/trocarSenha.js"></script>
+
+</body>
+</html>

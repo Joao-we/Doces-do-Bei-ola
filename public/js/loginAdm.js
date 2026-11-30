@@ -2,7 +2,7 @@ const form = document.getElementById('formAdm')
 const inputCadastro = document.getElementById('cadastro')
 const inputSenha = document.getElementById('senha')
 const mensagem = document.getElementById('exibirMensagem')
-const urlAdmin = 'http://localhost:3000/admin/login'
+const urlAdminLogin = 'http://localhost:3000/admin/login'
 
 form.addEventListener('submit', async (evento) => {
 
@@ -17,17 +17,17 @@ form.addEventListener('submit', async (evento) => {
     }
 
     if(cadastro.length !== 5){
-        exibirMensagem('Cadastro deve ter 5 digitos')
+        exibirMensagem('Cadastro deve ter 5 digitos', 'erro')
         return
     }
 
     if(senha.length < 8 || senha.length > 12){
-        exibirMensagem('Senha deve ter entre 8 e 12 caracteres')
+        exibirMensagem('Senha deve ter entre 8 e 12 caracteres', 'erro')
         return
     }
 
     try {
-        const resposta = await fetch(urlAdmin,{
+        const resposta = await fetch(urlAdminLogin,{
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
@@ -36,14 +36,12 @@ form.addEventListener('submit', async (evento) => {
         })
 
         if(!resposta.ok){
-            exibirMensagem(resposta.mensagem || 'Erro ao fazer login', 'erro')
-            return
+            throw new Error(`Resposta ${resposta.status}`)
         }
         const resultado = await resposta.json()
         
         if(resultado.erro){
-            exibirMensagem(resultado.erro)
-            return
+            return exibirMensagem(resultado.erro || 'Erro ao fazer login', 'erro')
         }
 
         exibirMensagem(resultado.sucesso)
@@ -52,6 +50,7 @@ form.addEventListener('submit', async (evento) => {
         }, 2000)
 
     } catch (e) {
+        console.error('erro ao cadastrar pedido', e)
         exibirMensagem('Erro ao fazer Login', 'erro')
     }
 })

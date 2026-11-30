@@ -1,0 +1,162 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Lobster&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Loboster', cursive;
+}
+
+body {
+    background-color: #e8b666;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    min-height: 100vh;
+}
+
+main {
+    display: grid;
+    grid-template-rows: auto auto;
+    grid-template-columns: 25% 50% 25%;
+    align-content: start;
+}
+
+.logo {
+    grid-column: 2;
+    grid-row: 1;
+    margin-top: 20px;
+    justify-self: center;
+    border-radius: 100px;
+}
+
+.logo img {
+    width: 200px;
+    height: auto;
+    max-width: 100%;
+    display: block;
+}
+
+form {
+    margin: 5% 10% 0 10%;
+    grid-column: 2;
+    grid-row: 2;
+    padding: 20px;
+    display: grid;
+    background-color: #fcef9c;
+    border-radius: 5px;
+}
+
+#formTrocarSenha h2 {
+    display: flex;
+    justify-content: center;
+    font-size: 28px;
+}
+
+#formTrocarSenha label {
+    font-size: 22px;
+}
+
+.campo {
+    margin-bottom: 5px;
+    padding: 4px;
+    font-size: 20px;
+    display: flex;
+    border: none;
+    text-align: center;
+    align-items: center;
+    border-radius: 7px;
+    resize: none;
+    height: 40px;
+    margin-top: 5px;
+}
+
+.campo:focus {
+    border: solid 2px black;
+    outline: none;
+    justify-content: left;
+}
+
+.btn {
+    display: flex;
+    justify-content: center;
+}
+
+#enviarSenha {
+    background-color: #ba2339;
+    cursor: pointer;
+    margin-top: 15px;
+    border-radius: 10px;
+    border: solid 2px #680a1d;
+    width: 160px;
+    font-size: 17px;
+    color: white;
+    justify-content: center;
+}
+
+#exibirMensagem {
+    display: flex;
+    justify-content: center;
+}
+
+.voltar {
+    display: flex;
+    justify-content: center;
+    text-decoration: none;
+    color: #3f1719;
+    margin-top: 10px;
+}
+
+footer {
+    background-color: #3f1719;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    text-align: center;
+}
+
+@media(max-width: 746px) {
+    form {
+        margin: 5% 0 0 0;
+        background-color: #fcef9c;
+        border-radius: 5px;
+    }
+
+    #formTrocarSenha h2 {
+        font-size: 22px;
+    }
+
+    #formTrocarSenha label {
+        font-size: 18px;
+    }
+
+    .campo {
+        padding: 2px;
+        font-size: 12px;
+        height: 30px;
+    }
+}
+
+@media(max-width: 456px) {
+    form {
+        margin: 5% 0 0 0;
+        background-color: #fcef9c;
+        border-radius: 5px;
+    }
+
+    #formTrocarSenha h2 {
+        font-size: 17px;
+    }
+
+    #formTrocarSenha label {
+        font-size: 14px;
+    }
+
+    .campo {
+        padding: 2px;
+        font-size: 9px;
+        height: 20px;
+    }
+}

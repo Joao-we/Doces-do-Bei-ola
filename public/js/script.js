@@ -3,7 +3,6 @@ const inputNome = document.getElementById('nome')
 const inputEmail = document.getElementById('email')
 const inputSuges = document.getElementById('suges')
 const mensagem = document.getElementById('situacaoPedidos')
-const btnEnviar = document.getElementById('enviarPedidos')
 const url = 'http://localhost:3000/pedidos'
 
 
@@ -29,7 +28,9 @@ formulario.addEventListener('submit', async (evento) => {
             },
             body: JSON.stringify({ nome, email, suges })
         })
-
+        if(!resposta.ok){
+            throw new Error(`Resposta ${resposta.status}`)
+        }
         const dados = await resposta.json()
 
         if (!dados.ok) {
@@ -38,7 +39,7 @@ formulario.addEventListener('submit', async (evento) => {
 
         formulario.reset()
 
-        exibirMensagem('Pedidos cadastrado com sucesso', 'sucesso')
+        exibirMensagem('Pedido cadastrado com sucesso', 'sucesso')
 
 
     } catch (e) {

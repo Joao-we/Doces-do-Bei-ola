@@ -9,6 +9,9 @@
 
 body {
     background-color: #e8b666;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    min-height: 100vh;
     color: #3f1719;
 }
 
@@ -22,15 +25,14 @@ header {
 
 .logo {
     justify-self: center;
-    grid-column: 2/2;
+    grid-column: 2;
     align-self: center;
 }
-
 
 .admin {
     justify-self: end;
     align-self: center;
-    grid-column: 3/3;
+    grid-column: 3;
     margin-right: 30px;
 }
 
@@ -45,6 +47,7 @@ main {
     display: grid;
     grid-template-columns: 1fr;
     gap: 25px;
+    align-content: start;
 }
 
 .titulo {
@@ -60,13 +63,17 @@ main {
     font-size: 22px;
 }
 
-.pedidos {
+/* PEDIDOS E ADMINISTRADORES */
+
+.pedidos,
+.administradores {
     background-color: rgb(252, 239, 156);
     border-radius: 10px;
     box-shadow: -1px 3px 46px 5px rgba(2, 2, 2, 0.25);
 }
 
-.pedidos h2 {
+.pedidos h2,
+.administradores h2 {
     background-color: #3f1719;
     color: white;
     padding: 20px;
@@ -74,19 +81,71 @@ main {
     text-align: center;
 }
 
-#listaPedidos {
+#listaPedidos,
+#listaAdmins {
     list-style: none;
     padding: 25px;
+}
+
+#listaPedidos {
     min-height: 300px;
 }
 
-#listaPedidos li {
+#listaPedidos li,
+#listaAdmins li {
     background-color: #e8b666;
     border: 2px solid #680a1d;
     border-radius: 10px;
     padding: 20px;
     margin-bottom: 20px;
 }
+
+
+.excluir {
+    margin-left: 20px;
+    width: 60px;
+    height: 30px;
+    border-radius: 3px;
+    background-color: #680a1d;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    color: white;
+}
+
+.excluir:hover {
+    background-color: #e8b666;
+    border: 2px solid #680a1d;
+}
+
+
+.msg {
+    text-align: center;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+#exibirMensagem[data-tipo='sucesso'] {
+    color: rgb(0, 255, 0);
+}
+
+#exibirMensagem[data-tipo='erro'] {
+    color: red;
+}
+
+/* FOOTER */
+
+footer {
+    background-color: #3f1719;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    text-align: center;
+}
+
+/* RESPONSIVIDADE */
 
 @media (max-width: 810px) {
 
@@ -119,13 +178,11 @@ main {
         font-size: 17px;
     }
 
-    .pedidos h2 {
+    .pedidos h2,
+    .administradores h2 {
         font-size: 24px;
     }
-
 }
-
-
 
 @media (max-width: 550px) {
 
@@ -166,32 +223,15 @@ main {
         font-size: 16px;
     }
 
-    .cadastroAdmin {
-        justify-content: center;
-    }
-
-    .linkAdmin {
-        width: 100%;
-        justify-content: center;
-        text-align: center;
-
-        font-size: 16px;
-        padding: 12px;
-    }
-
-    .linkAdmin img {
-        width: 35px;
-        height: 35px;
-    }
-
-    .pedidos h2 {
+    .pedidos h2,
+    .administradores h2 {
         font-size: 22px;
     }
 
-    #listaPedidos {
+    #listaPedidos,
+    #listaAdmins {
         padding: 15px;
     }
-
 }
 
 @media (max-width: 380px) {
@@ -216,8 +256,8 @@ main {
         font-size: 14px;
     }
 
-    #listaPedidos {
+    #listaPedidos,
+    #listaAdmins {
         padding: 10px;
     }
-
 }
