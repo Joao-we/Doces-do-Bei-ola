@@ -1,7 +1,7 @@
 const formTrocarSenha = document.getElementById('formTrocarSenha')
 const inputCadastro = document.getElementById('cadastro')
 const inputSenha = document.getElementById('senha')
-const mensagem = document.getElementById('exibirMensagem')
+const mensagem = document.getElementById('situacaoPedidos')
 
 const urlAdmin = '/admin'
 

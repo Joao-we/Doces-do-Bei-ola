@@ -94,6 +94,24 @@ form {
     justify-content: center;
 }
 
+#enviarSenha:hover{
+background-color: #3f1719;
+}
+
+
+#situacaoPedidos[data-tipo = 'erro']{
+    color: red;
+    font-weight: bold;
+    font-size: 25px;
+}
+
+#situacaoPedidos[data-tipo = 'sucesso']{
+    color: rgb(0, 255, 0);
+    font-weight: bold;
+    font-size: 25px;
+    
+}
+
 #exibirMensagem {
     display: flex;
     justify-content: center;

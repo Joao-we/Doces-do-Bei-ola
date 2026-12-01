@@ -88,6 +88,10 @@ form {
     justify-content: center;
 }
 
+#enviarLogin:hover{
+    background-color: #3f1719;
+}
+
 .mensagem{
     grid-row: 3/3;
     grid-column: 2/2;
