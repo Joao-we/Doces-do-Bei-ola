@@ -98,6 +98,9 @@ form {
 background-color: #3f1719;
 }
 
+.mensagem{
+    text-align: center;
+}
 
 #situacaoPedidos[data-tipo = 'erro']{
     color: red;
