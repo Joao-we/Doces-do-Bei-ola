@@ -1,5 +1,5 @@
 const listaAdmins = document.getElementById('listaAdmins')
-const urlAdmin = 'http://localhost:3000/admin'
+const urlAdmin = '/admin'
 
 document.addEventListener('DOMContentLoaded', mostrarAdm)
 

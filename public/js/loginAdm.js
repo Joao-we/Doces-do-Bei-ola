@@ -2,7 +2,7 @@ const form = document.getElementById('formAdm')
 const inputCadastro = document.getElementById('cadastro')
 const inputSenha = document.getElementById('senha')
 const mensagem = document.getElementById('exibirMensagem')
-const urlAdminLogin = 'http://localhost:3000/admin/login'
+const urlAdminLogin = '/admin/login'
 
 form.addEventListener('submit', async (evento) => {
 

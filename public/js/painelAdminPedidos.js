@@ -1,6 +1,6 @@
 const listarPedidos = document.getElementById('listaPedidos')
 const mensagem = document.getElementById('exibirMensagem')
-const url = 'http://localhost:3000/pedidos'
+const url = '/pedidos'
 
 document.addEventListener('DOMContentLoaded', mostrarPedidos)
 

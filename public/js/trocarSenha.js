@@ -3,7 +3,7 @@ const inputCadastro = document.getElementById('cadastro')
 const inputSenha = document.getElementById('senha')
 const mensagem = document.getElementById('exibirMensagem')
 
-const urlAdmin = 'http://localhost:3000/admin'
+const urlAdmin = '/admin'
 
 formTrocarSenha.addEventListener('submit', async (evento) => {
     evento.preventDefault()

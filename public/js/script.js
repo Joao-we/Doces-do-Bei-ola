@@ -3,7 +3,7 @@ const inputNome = document.getElementById('nome')
 const inputEmail = document.getElementById('email')
 const inputSuges = document.getElementById('suges')
 const mensagem = document.getElementById('situacaoPedidos')
-const url = 'http://localhost:3000/pedidos'
+const url = '/pedidos'
 
 
 formulario.addEventListener('submit', async (evento) => {
