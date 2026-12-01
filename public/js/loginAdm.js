@@ -1,7 +1,7 @@
 const form = document.getElementById('formAdm')
 const inputCadastro = document.getElementById('cadastro')
 const inputSenha = document.getElementById('senha')
-const mensagem = document.getElementById('exibirMensagem')
+const mensagem = document.getElementById('situacaoPedidos')
 const urlAdminLogin = '/admin/login'
 
 form.addEventListener('submit', async (evento) => {
