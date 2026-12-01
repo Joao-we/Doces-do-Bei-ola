@@ -39,7 +39,7 @@ formTrocarSenha.addEventListener('submit', async (evento) => {
         exibirMensagem(resultado.sucesso, 'sucesso')
         setTimeout(() => {
             window.location.href = '/login'
-        }, 1500);
+        }, 800);
         
 
     } catch (e) {
