@@ -44,10 +44,10 @@ form.addEventListener('submit', async (evento) => {
             return exibirMensagem(resultado.erro || 'Erro ao fazer login', 'erro')
         }
 
-        exibirMensagem(resultado.sucesso)
+        exibirMensagem(resultado.sucesso, 'sucesso')
         setTimeout(() =>{
             window.location.href = '/painelAdmin'
-        }, 2000)
+        }, 500)
 
     } catch (e) {
         console.error('erro ao cadastrar pedido', e)
