@@ -1,6 +1,6 @@
-const mysql = require('mysql2/promise')
+const mysql = require('mysql2/promise');
 
-const url = new URL(process.env.DATABASE_URL)
+const url = new URL(process.env.DATABASE_URL);
 
 const pool = mysql.createPool({
     host: url.hostname,
@@ -14,6 +14,6 @@ const pool = mysql.createPool({
     waitForConnections: true,
     connectionLimit: 5,
     queueLimit: 0
-})
+});
 
-module.exports = pool
+module.exports = pool;
