@@ -37,8 +37,10 @@ formTrocarSenha.addEventListener('submit', async (evento) => {
         }
 
         exibirMensagem(resultado.sucesso, 'sucesso')
-
-        window.location.href = '/login'
+        setTimeout(() => {
+            window.location.href = '/login'
+        }, 1500);
+        
 
     } catch (e) {
         console.error('Erro ao trocar senha', e)
