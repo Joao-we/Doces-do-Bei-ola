@@ -38,7 +38,7 @@ formTrocarSenha.addEventListener('submit', async (evento) => {
 
         exibirMensagem(resultado.sucesso, 'sucesso')
 
-        window.location.href = '/painelAdmin'
+        window.location.href = '/login'
 
     } catch (e) {
         console.error('Erro ao trocar senha', e)
