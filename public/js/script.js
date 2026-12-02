@@ -14,10 +14,17 @@ formulario.addEventListener('submit', async (evento) => {
     const email = inputEmail.value.trim()
     const suges = inputSuges.value.trim()
 
+
     if (!nome || !email || !suges) {
         exibirMensagem('Preencha todos os campos', 'erro')
         return
     }
+
+    const verificarNome = /^[\p{L}\s]+$/u.test(nome)
+    
+    if (!verificarNome){
+        return exibirMensagem('Nome deve ser somente letras', 'erro')
+        }
 
 
     try {
