@@ -5,6 +5,7 @@ const mensagem = document.getElementById('situacaoPedidos')
 
 const urlAdmin = '/admin'
 
+
 formTrocarSenha.addEventListener('submit', async (evento) => {
     evento.preventDefault()
 
