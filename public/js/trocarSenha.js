@@ -12,8 +12,13 @@ formTrocarSenha.addEventListener('submit', async (evento) => {
     const senha = inputSenha.value.trim()
 
     if (cadastro.length !== 5) {
-        exibirMensagem('Cadastro deve ter 5 digitos', 'erro')
-        return
+        return exibirMensagem('Cadastro deve ter 5 caracteres', 'erro')
+    }
+
+    const verificarCadastro = /^\d+$/.test(cadastro)
+
+    if (!verificarCadastro) {
+        return exibirMensagem('Cadastro deve conter somente numeros', 'erro')
     }
 
     if (senha.length < 8 || senha.length > 12) {
@@ -27,7 +32,7 @@ formTrocarSenha.addEventListener('submit', async (evento) => {
             headers: {
                 'Content-Type': 'application/json'
             },
-            body: JSON.stringify({cadastro, senha })
+            body: JSON.stringify({ cadastro, senha })
         })
 
         const resultado = await resposta.json()
@@ -40,7 +45,7 @@ formTrocarSenha.addEventListener('submit', async (evento) => {
         setTimeout(() => {
             window.location.href = '/login'
         }, 800);
-        
+
 
     } catch (e) {
         console.error('Erro ao trocar senha', e)

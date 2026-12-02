@@ -17,6 +17,12 @@ formCadastro.addEventListener('submit', async (evento) => {
         return exibirMensagem('Todos os campos devem ser preenchidos', 'erro')
     }
 
+    const verificarNome = /^[\p{L}\s]+$/u.test(nome)
+
+    if (!verificarNome) {
+        return exibirMensagem('Nome deve ser somente letras', 'erro')
+    }
+
     if (nome.length < 3) {
         return exibirMensagem('Nome dever ter no minimo 3 caracteres', 'erro')
     }
@@ -27,6 +33,12 @@ formCadastro.addEventListener('submit', async (evento) => {
 
     if (cadastro.length !== 5) {
         return exibirMensagem('Cadastro deve ter 5 caracteres', 'erro')
+    }
+
+    const verificarCadastro = /^\d+$/.test(cadastro)
+
+    if (!verificarCadastro) {
+        return exibirMensagem('Cadastro deve conter somente numeros', 'erro')
     }
 
     if (senha.length < 8 || senha.length > 12) {
@@ -40,26 +52,26 @@ formCadastro.addEventListener('submit', async (evento) => {
             headers: {
                 'Content-Type': 'application/json'
             },
-            body: JSON.stringify({nome, cadastro, senha })
+            body: JSON.stringify({ nome, cadastro, senha })
         })
-        
-        if(resposta.status === 409){
+
+        if (resposta.status === 409) {
             return exibirMensagem('Cadastro ja existe', 'erro')
         }
 
-        if(!resposta.ok){
+        if (!resposta.ok) {
             throw new Error(`Resposta ${resposta.status}`)
         }
 
         const resultado = await resposta.json()
 
-        if(resultado.error){
+        if (resultado.error) {
             return exibirMensagem('Erro ao fazer cadastro', 'erro')
         }
         exibirMensagem('Cadastro feito com sucesso', 'sucesso')
         formCadastro.reset()
 
-        setTimeout(() =>{
+        setTimeout(() => {
             window.location.href = '/painelAdmin'
         }, 2000)
 

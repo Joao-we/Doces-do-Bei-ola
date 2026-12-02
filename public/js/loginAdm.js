@@ -11,41 +11,46 @@ form.addEventListener('submit', async (evento) => {
     const cadastro = inputCadastro.value.trim()
     const senha = inputSenha.value.trim()
 
-    if(!cadastro || !senha){
+    if (!cadastro || !senha) {
         exibirMensagem('Todos os campos devem ser preenchidos', 'erro')
         return
     }
 
-    if(cadastro.length !== 5){
-        exibirMensagem('Cadastro deve ter 5 digitos', 'erro')
-        return
+    if (cadastro.length !== 5) {
+        return exibirMensagem('Cadastro deve ter 5 caracteres', 'erro')
     }
 
-    if(senha.length < 8 || senha.length > 12){
+    const verificarCadastro = /^\d+$/.test(cadastro)
+
+    if (!verificarCadastro) {
+        return exibirMensagem('Cadastro deve conter somente numeros', 'erro')
+    }
+
+    if (senha.length < 8 || senha.length > 12) {
         exibirMensagem('Senha deve ter entre 8 e 12 caracteres', 'erro')
         return
     }
 
     try {
-        const resposta = await fetch(urlAdminLogin,{
+        const resposta = await fetch(urlAdminLogin, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
             },
-            body: JSON.stringify({cadastro, senha})
+            body: JSON.stringify({ cadastro, senha })
         })
 
-        if(!resposta.ok){
+        if (!resposta.ok) {
             throw new Error(`Resposta ${resposta.status}`)
         }
         const resultado = await resposta.json()
-        
-        if(resultado.erro){
+
+        if (resultado.erro) {
             return exibirMensagem(resultado.erro || 'Erro ao fazer login', 'erro')
         }
 
         exibirMensagem(resultado.sucesso, 'sucesso')
-        setTimeout(() =>{
+        setTimeout(() => {
             window.location.href = '/painelAdmin'
         }, 500)
 

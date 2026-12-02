@@ -21,11 +21,18 @@ formulario.addEventListener('submit', async (evento) => {
     }
 
     const verificarNome = /^[\p{L}\s]+$/u.test(nome)
-    
-    if (!verificarNome){
-        return exibirMensagem('Nome deve ser somente letras', 'erro')
-        }
 
+    if (!verificarNome) {
+        return exibirMensagem('Nome deve ser somente letras', 'erro')
+    }
+    
+    if (nome.length < 3) {
+        return exibirMensagem('Nome dever ter no minimo 3 caracteres', 'erro')
+    }
+
+    if (nome.length > 30) {
+        return exibirMensagem('nome deve ter no maximo 30 caracteres', 'erro')
+    }
 
     try {
         const resposta = await fetch(url, {
@@ -35,7 +42,7 @@ formulario.addEventListener('submit', async (evento) => {
             },
             body: JSON.stringify({ nome, email, suges })
         })
-        if(!resposta.ok){
+        if (!resposta.ok) {
             throw new Error(`Resposta ${resposta.status}`)
         }
         const dados = await resposta.json()
